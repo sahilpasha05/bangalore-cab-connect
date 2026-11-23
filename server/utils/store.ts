@@ -127,6 +127,19 @@ export const deleteBooking = async (id: string) => {
   });
 };
 
+// ---- contact-tap tracking (Call / WhatsApp button taps) ----
+export type Tap = { id?: number; created_at?: string; kind: string; page: string; label: string };
+
+export const logTap = async (t: Tap) => {
+  if (!useSupabase()) return;
+  await sb("taps", { method: "POST", json: { kind: t.kind, page: t.page, label: t.label } });
+};
+
+export const listTaps = async (): Promise<Tap[]> => {
+  if (!useSupabase()) return [];
+  return (await sb("rpc/admin_list_taps", { method: "POST", json: { tok: DB_TOKEN() } })) ?? [];
+};
+
 // ---- admin auth ----
 const ADMIN_USERNAME = () => process.env.ADMIN_USERNAME || "admin";
 const ADMIN_PASSWORD = () => process.env.ADMIN_PASSWORD || "admin123";

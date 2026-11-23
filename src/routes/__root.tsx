@@ -6,6 +6,7 @@ import { Footer } from "@/components/site/Footer";
 import { FloatingWhatsApp } from "@/components/site/WhatsAppButton";
 import { BookingDialog } from "@/components/site/BookingDialog";
 import { StickyBookBar } from "@/components/site/StickyBookBar";
+import { TapTracker } from "@/components/site/TapTracker";
 
 function NotFoundComponent() {
   return (
@@ -96,6 +97,7 @@ function RootComponent() {
       <FloatingWhatsApp />
       <BookingDialog />
       <StickyBookBar />
+      <TapTracker />
     </div>
   );
 }
