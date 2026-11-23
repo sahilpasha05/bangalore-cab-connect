@@ -297,6 +297,7 @@ export const routes: RouteInfo[] = [
     ],
     moreFaqs: [
       { q: "Is it Shivamogga or Shimoga?", a: "Both names refer to the same city. Shivamogga is the official spelling and Shimoga is the older one still in common use." },
+      { q: "What is the distance from Bangalore to Shimoga in km?", a: "Shimoga (Shivamogga) is about 305 km from Bangalore by road. The drive takes around 5.5 to 6 hours with stops, via Tumakuru, Tiptur, Arsikere and Tarikere." },
       { q: "Can I book a one-way drop from Bangalore to Shivamogga?", a: "Yes. Share your pickup point and drop address and we confirm the one-way fare." },
     ],
   },
