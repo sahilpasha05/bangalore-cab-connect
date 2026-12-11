@@ -21,14 +21,16 @@ const faqs: Faq[] = [
   { q: "Are tolls and parking included in the rate?", a: "No. Tolls, parking and state entry fees are charged on actuals, in addition to the per-km rate and driver bata." },
   { q: "What is the mini bus rental price per day in Bangalore?", a: `It depends on the distance. A one-day 100 km trip in a ${small.name} works out to about ${inr(100 * rate(small.acRate) + small.bata)} (100 km × ${small.acRate} + ${inr(small.bata)} bata), and a 150 km day to about ${inr(150 * rate(small.acRate) + small.bata)}, before tolls and parking. Larger buses cost more per km, so share your route and we confirm the exact fare.` },
   { q: "How early should I book a mini bus?", a: "Book as early as you can for weddings, festival weekends and long weekends, when buses are in demand. For a normal weekday outing a few days is usually enough, but we confirm availability for your date when you enquire." },
+  { q: "Can I rent a small bus in Bangalore?", a: `Yes. Our smallest bus is the ${small.name} at ${small.acRate} per km (AC), which suits groups of about 15 to 22. For 8 to 12 people a Tempo Traveller or Force Urbania is usually the better fit than a bus.` },
+  { q: "Is there a mini bus for rent near me in Bangalore?", a: "We arrange mini bus pickups in Bangalore. Share your area and the pickup point on WhatsApp or call, and we confirm the bus, driver and timing for your date." },
   { q: "Is AC available in all buses?", a: "Rates are listed for both AC and non-AC. Tell us which you prefer when you enquire and we confirm what is available for your date." },
 ];
 
 export const Route = createFileRoute("/mini-bus-on-rent-bangalore")({
   head: () => {
-    const description = `Mini bus and coach on rent in Bangalore: ${buses.map((b) => b.seats).join(", ")} seaters with driver. Per-km rates for weddings, corporate outings, college trips and pilgrimages.`;
+    const description = `Mini bus and small bus on rent in Bangalore: ${buses.map((b) => b.seats).join(", ")} seaters with driver, from ${small.acRate} per km AC. Weddings, corporate outings, college trips and pilgrimages.`;
     return seoHead({
-      title: "Mini Bus on Rent in Bangalore | Rate per km, 22 to 50 Seater",
+      title: `Mini Bus on Rent in Bangalore | From ${small.acRate}/km, 22 to 50 Seater`,
       description,
       path,
       ld: [
@@ -93,6 +95,13 @@ function Page() {
           </table>
         </TableBox>
         <p className="mt-3 text-sm text-muted-foreground">Estimate = round-trip km × AC per-km rate + one day of driver bata. Tolls, parking and a longer stay are extra. We confirm the final fare before you book.</p>
+      </Section>
+
+      <Section title="Small bus and mini bus rental in Bangalore">
+        <div className="space-y-3 text-sm leading-relaxed text-muted-foreground max-w-3xl">
+          <p>People search for a small bus, a mini bus or a coach, and usually mean the same thing: one vehicle that carries a group together. In our fleet the small options are the {small.name} at {small.acRate} per km AC and the 25 seater at {buses[1].acRate} per km AC. The bigger coaches go up to {big.seats} seats.</p>
+          <p>Pickups are arranged in Bangalore. Send your area and pickup point, and we confirm the bus, driver and timing for your date. A mini bus is billed per km plus driver bata, so the price depends on your route and the number of days.</p>
+        </div>
       </Section>
 
       <Section title="How to choose the right bus size">

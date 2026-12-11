@@ -16,9 +16,14 @@ export const Route = createFileRoute("/vehicles/$slug")({
   head: ({ loaderData }) => {
     const v = loaderData!;
     const path = `/vehicles/${v.slug}`;
-    const description = `${v.headline}. ${v.seats} seats, AC ${v.acRate} per km, non-AC ${v.nonAcRate} per km, driver bata ${inr(v.bata)}. Airport, outstation and local rentals with driver.`;
+    const isBus = /Rate per km and Price$/.test(v.seoTitle ?? "");
+    const description = isBus
+      ? `${v.seats} seater bus rate in Bangalore: ${v.acRate} per km AC, ${v.nonAcRate} per km non-AC, driver bata ${inr(v.bata)} a day. Tolls extra. Get a fixed quote on call or WhatsApp.`
+      : `${v.headline}. ${v.seats} seats, AC ${v.acRate} per km, non-AC ${v.nonAcRate} per km, driver bata ${inr(v.bata)}. Airport, outstation and local rentals with driver.`;
     return seoHead({
-      title: v.seoTitle ?? `${v.headline} | Price per km & Booking`,
+      title: isBus
+        ? `${v.seats} Seater Bus on Rent in Bangalore | ${v.acRate}/km AC, ${v.nonAcRate}/km Non-AC`
+        : (v.seoTitle ?? `${v.headline} | Price per km & Booking`),
       description,
       path,
       ld: [
