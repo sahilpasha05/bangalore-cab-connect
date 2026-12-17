@@ -106,13 +106,23 @@ export const routes: RouteInfo[] = [
     to: "Pondicherry",
     km: 310,
     hours: "6.5 to 7 hours",
-    title: "Bangalore to Pondicherry Taxi",
+    title: "Bangalore to Pondicherry Taxi and One Way Drop Cab",
     intro:
       "Pondicherry is a popular long weekend trip for beaches, cafes and the French Quarter. The drive is long, so most travellers take a two-night plan.",
     highlights: ["Promenade Beach", "Auroville", "White Town", "Paradise Beach"],
     bestTime: "October to March. Summers are hot and humid.",
     tip: "Start early on Friday or Saturday to avoid the heaviest Hosur traffic.",
     via: "Hosur, Krishnagiri, Tiruvannamalai and Tindivanam",
+    guide: [
+      { h: "Bangalore to Pondicherry one way drop taxi", p: "If you only need to get to Pondicherry, for example because you are staying on or returning by train or bus, ask for a one way drop. One way trips are quoted differently from round trips, so send your date, pickup point and number of passengers and we confirm the fare before you book." },
+      { h: "Round trip with the same driver", p: "If you are coming back to Bangalore, a round trip is usually the simpler booking. The car and driver stay with you for the days you book, so you can use them for Auroville, Paradise Beach and White Town. Tolls, parking and state entry charges are extra." },
+      { h: "Coming from another city and going on to Pondicherry", p: "Many travellers reach Bangalore by flight, train or bus and continue to Pondicherry by road. Share your flight or train number and arrival time, and we plan the pickup from the airport, the station or your hotel. Add time for Bangalore traffic if you are starting from the airport, which is on the north side of the city." },
+    ],
+    moreFaqs: [
+      { q: "Is a one way taxi from Bangalore to Pondicherry available?", a: "Yes. Share your date and pickup point on call or WhatsApp and we confirm the one way drop fare and the vehicle before you book." },
+      { q: "Can I get a cab from Bangalore airport to Pondicherry?", a: "Yes. Send your flight number and arrival time and we plan the airport pickup. The drive from the airport is longer than from the city, so we confirm the distance and fare for your pickup." },
+      { q: "Can I book a Pondicherry to Bangalore taxi?", a: "Yes. You can book the return leg as part of a round trip, or ask us for a quote for Pondicherry to Bangalore on its own." },
+    ],
   },
   {
     slug: "bangalore-to-goa-cab",
