@@ -6,7 +6,10 @@ const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 export async function notifyBooking(b: Pick<Booking, "id" | "name" | "phone" | "pickup" | "drop" | "date" | "time" | "vehicle" | "passengers" | "notes">) {
   const token = process.env.TELEGRAM_BOT_TOKEN;
   const chat = process.env.TELEGRAM_CHAT_ID;
-  if (!token || !chat) return;
+  if (!token || !chat) {
+    console.error("notifyBooking: TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID is not set");
+    return;
+  }
   const line = (label: string, v: string) => (v ? `${label}: ${esc(v)}\n` : "");
   const text =
     "<b>New booking</b>\n" +
@@ -21,13 +24,14 @@ export async function notifyBooking(b: Pick<Booking, "id" | "name" | "phone" | "
     line("Notes", b.notes) +
     `\nhttps://wa.me/91${b.phone}`;
   try {
-    await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+    const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ chat_id: chat, text, parse_mode: "HTML", disable_web_page_preview: true }),
       signal: AbortSignal.timeout(4000),
     });
-  } catch {
-    // ignore
+    if (!res.ok) console.error("notifyBooking: Telegram returned", res.status);
+  } catch (e) {
+    console.error("notifyBooking failed", e instanceof Error ? e.message : e);
   }
 }
