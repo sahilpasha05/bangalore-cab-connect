@@ -17,12 +17,15 @@ export const Route = createFileRoute("/vehicles/$slug")({
     const v = loaderData!;
     const path = `/vehicles/${v.slug}`;
     const isBus = /Rate per km and Price$/.test(v.seoTitle ?? "");
-    const description = isBus
+    const isInnova = v.name === "Innova Crysta";
+    const description = isInnova
+      ? `Innova Crysta rental price in Bangalore: ${v.acRate} per km AC, ${v.nonAcRate} per km non-AC, driver bata ${inr(v.bata)} a day. 7 seats, with driver. Tolls extra. Call or WhatsApp.`
+      : isBus
       ? `${v.seats} seater bus rate in Bangalore: ${v.acRate} per km AC, ${v.nonAcRate} per km non-AC, driver bata ${inr(v.bata)} a day. Tolls extra. Get a fixed quote on call or WhatsApp.`
       : `${v.headline}. ${v.seats} seats, AC ${v.acRate} per km, non-AC ${v.nonAcRate} per km, driver bata ${inr(v.bata)}. Airport, outstation and local rentals with driver.`;
     return seoHead({
-      title: isBus
-        ? `${v.seats} Seater Bus on Rent in Bangalore | ${v.acRate}/km AC, ${v.nonAcRate}/km Non-AC`
+      title: isBus || isInnova
+        ? `${isBus ? `${v.seats} Seater Bus` : v.name} on Rent in Bangalore | ${v.acRate}/km AC, ${v.nonAcRate}/km Non-AC`
         : (v.seoTitle ?? `${v.headline} | Price per km & Booking`),
       description,
       path,
